@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Monthly Finance Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Skip to main content link for screen readers -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <div class="container">
+        <header>
+            <h1 id="page-title">Monthly Finance Tracker</h1>
+            <nav class="month-selector" aria-label="Month navigation">
+                <button id="prevMonth" type="button" aria-label="Previous month" title="Go to previous month">
+                    <span aria-hidden="true">&lt;</span>
+                </button>
+                <span id="currentMonth" role="status" aria-live="polite" aria-atomic="true"></span>
+                <button id="nextMonth" type="button" aria-label="Next month" title="Go to next month">
+                    <span aria-hidden="true">&gt;</span>
+                </button>
+            </nav>
+        </header>
+
+        <main id="main-content">
+            <!-- Budget Section -->
+            <section class="budget-section" aria-labelledby="budget-heading">
+                <h2 id="budget-heading">Monthly Budget</h2>
+                <div class="budget-input-group">
+                    <label for="budgetAmount">Set Budget:</label>
+                    <div class="budget-input-container">
+                        <input type="number" id="budgetAmount" step="0.01" min="0" placeholder="0.00" aria-describedby="budget-help">
+                        <button id="setBudget" type="button" aria-describedby="set-budget-help">Set Budget</button>
+                    </div>
+                    <div id="budget-help" class="sr-only">Enter your monthly budget amount</div>
+                    <div id="set-budget-help" class="sr-only">Click to save your monthly budget</div>
+                </div>
+                <div id="budgetStatus" class="budget-status" role="status" aria-live="polite"></div>
+            </section>
+
+            <!-- Financial Summary Section -->
+            <section class="summary-section" aria-labelledby="summary-heading">
+                <h2 id="summary-heading" class="sr-only">Financial Summary</h2>
+                <article class="summary-card income" role="region" aria-labelledby="income-heading">
+                    <h3 id="income-heading">Total Income</h3>
+                    <span id="totalIncome" aria-live="polite" role="status">$0.00</span>
+                </article>
+                <article class="summary-card expenses" role="region" aria-labelledby="expenses-heading">
+                    <h3 id="expenses-heading">Total Expenses</h3>
+                    <span id="totalExpenses" aria-live="polite" role="status">$0.00</span>
+                </article>
+                <article class="summary-card balance" role="region" aria-labelledby="balance-heading">
+                    <h3 id="balance-heading">Balance</h3>
+                    <span id="balance" aria-live="polite" role="status">$0.00</span>
+                </article>
+                <article class="summary-card budget-summary" role="region" aria-labelledby="budget-summary-heading">
+                    <h3 id="budget-summary-heading">Budget Status</h3>
+                    <span id="budgetSummary" aria-live="polite" role="status">No budget set</span>
+                </article>
+            </section>
+
+            <!-- Transaction Input Section -->
+            <section class="input-section" aria-labelledby="add-transaction-heading">
+                <h2 id="add-transaction-heading">Add Transaction</h2>
+                <form id="transactionForm" aria-describedby="form-instructions">
+                    <p id="form-instructions" class="sr-only">Fill out all fields to add a new transaction. Use Tab to navigate between fields.</p>
+                    
+                    <div class="form-group">
+                        <label for="description">Description:</label>
+                        <input type="text" id="description" required aria-describedby="description-help" 
+                               placeholder="Enter transaction description">
+                        <div id="description-help" class="sr-only">Brief description of the transaction</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="amount">Amount:</label>
+                        <input type="number" id="amount" step="0.01" required aria-describedby="amount-help" 
+                               placeholder="0.00" min="0">
+                        <div id="amount-help" class="sr-only">Enter the transaction amount in dollars</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Category:</label>
+                        <select id="category" required aria-describedby="category-help">
+                            <option value="">Select Category</option>
+                            <option value="food">Food</option>
+                            <option value="transport">Transport</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="salary">Salary</option>
+                            <option value="freelance">Freelance</option>
+                            <option value="investment">Investment</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <div id="category-help" class="sr-only">Choose the category that best describes this transaction</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="type">Type:</label>
+                        <select id="type" required aria-describedby="type-help">
+                            <option value="">Select Type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                        <div id="type-help" class="sr-only">Specify whether this is money coming in (income) or going out (expense)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Date:</label>
+                        <input type="date" id="date" required aria-describedby="date-help">
+                        <div id="date-help" class="sr-only">Select the date when this transaction occurred</div>
+                    </div>
+                    
+                    <button type="submit" aria-describedby="submit-help">Add Transaction</button>
+                    <div id="submit-help" class="sr-only">Submit the form to add this transaction to your records</div>
+                </form>
+                
+                <!-- Status messages for form submission -->
+                <div id="form-status" role="status" aria-live="assertive" aria-atomic="true" class="sr-only"></div>
+            </section>
+
+            <!-- Transactions List Section -->
+            <section class="transactions-section" aria-labelledby="transactions-heading">
+                <h2 id="transactions-heading">Transactions</h2>
+                
+                <div class="filter-controls" role="group" aria-labelledby="filter-heading">
+                    <h3 id="filter-heading" class="sr-only">Filter Transactions</h3>
+                    
+                    <label for="filterType" class="filter-label">Filter by type:</label>
+                    <select id="filterType" aria-describedby="filter-type-help">
+                        <option value="all">All Transactions</option>
+                        <option value="income">Income Only</option>
+                        <option value="expense">Expenses Only</option>
+                    </select>
+                    <div id="filter-type-help" class="sr-only">Filter transactions by income or expense type</div>
+                    
+                    <label for="filterCategory" class="filter-label">Filter by category:</label>
+                    <select id="filterCategory" aria-describedby="filter-category-help">
+                        <option value="all">All Categories</option>
+                        <option value="food">Food</option>
+                        <option value="transport">Transport</option>
+                        <option value="utilities">Utilities</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="salary">Salary</option>
+                        <option value="freelance">Freelance</option>
+                        <option value="investment">Investment</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <div id="filter-category-help" class="sr-only">Filter transactions by category</div>
+                </div>
+                
+                <div id="transactionsList" role="region" aria-labelledby="transactions-list-heading" 
+                     aria-live="polite" aria-atomic="false">
+                    <h3 id="transactions-list-heading" class="sr-only">Transaction List</h3>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
